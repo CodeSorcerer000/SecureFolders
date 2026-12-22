@@ -1,7 +1,5 @@
-// Google Drive direct-download link. To publish a new version, change the file ID.
-const FILE_ID = "1awlZ6K_Uvx6TeZ4pe6zKqFaril2UgX0B";
-const DOWNLOAD_URL = `https://drive.google.com/uc?export=download&id=${FILE_ID}`;
+// Setup file is an asset on the latest GitHub Release. The file name must match exactly.
+const DOWNLOAD_URL = "https://github.com/CodeSorcerer000/SecureFolders/releases/latest/download/SecureFolders-Setup.exe";
 
-const links = document.querySelectorAll(".download");
-links.forEach(a => a.href = DOWNLOAD_URL);
+document.querySelectorAll(".download").forEach(a => a.href = DOWNLOAD_URL);
 document.getElementById("year").textContent = new Date().getFullYear();
