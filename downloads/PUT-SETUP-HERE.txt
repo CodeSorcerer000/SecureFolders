@@ -1,1 +1,0 @@
-Put SecureFolders-Setup-1.0.exe in this folder.
