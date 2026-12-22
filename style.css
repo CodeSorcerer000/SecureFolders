@@ -1,0 +1,9 @@
+html { scroll-behavior: smooth; }
+[data-bs-theme="dark"] { --bs-body-bg: #141926; --bs-body-color: #e8ecf6; --bs-border-color: #2c3650; }
+.navbar { background: #1a2131; }
+section { scroll-margin-top: 60px; }
+.gold { color: #f2b544; }
+.btn-gold { --bs-btn-bg: #f2b544; --bs-btn-color: #1a1405; --bs-btn-hover-bg: #ffc75e;
+  --bs-btn-hover-color: #1a1405; --bs-btn-active-bg: #e0a434; --bs-btn-active-color: #1a1405; font-weight: 600; }
+.shot { border: 1px solid #2c3650; border-radius: 14px; box-shadow: 0 24px 60px #0008; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
