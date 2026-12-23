@@ -13,7 +13,7 @@
   // prefix and no preflight, so Tailwind doesn't clash with Bootstrap
   tailwind.config = { prefix: "tw-", corePlugins: { preflight: false } };
 </script>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <nav class="navbar navbar-expand-md border-bottom sticky-top">
@@ -23,6 +23,7 @@
     <div class="collapse navbar-collapse" id="menu">
       <div class="navbar-nav ms-auto">
         <a class="nav-link" href="#features">Features</a>
+        <a class="nav-link" href="#screenshots">Screenshots</a>
         <a class="nav-link" href="#install">Install</a>
         <a class="nav-link" href="#faq">Questions</a>
         <a class="nav-link" href="#contact">Contact</a>
@@ -31,22 +32,32 @@
   </div>
 </nav>
 
-<header class="container tw-py-16 text-center">
+<header class="container hero tw-py-16 text-center">
+  <p class="mb-3"><span class="badge rounded-pill text-bg-warning fs-6"><i class="bi bi-stars me-1"></i>New: Version 2.0 is now available</span></p>
   <h1 class="display-4 fw-bold">Lock your private files in encrypted folders</h1>
   <p class="lead text-secondary mx-auto tw-max-w-2xl">Password-protected folders for Windows, with optional sync through your own Telegram or Google Drive.</p>
   <a class="btn btn-gold btn-lg tw-mt-3 download" download><i class="bi bi-windows me-2"></i>Download for Windows</a>
-  <p class="small text-secondary tw-mt-3" id="info">Version 1.0 for Windows 10 and 11 (64-bit)</p>
-  <img class="img-fluid shot tw-mt-8" src="assets/screenshot.png" alt="Secure Folders main window showing three locked folders">
+  <p class="small text-secondary tw-mt-3" id="info">Version 2.0 for Windows 10 and 11 (64-bit)</p>
+  <p class="small"><a class="link-secondary" href="https://github.com/CodeSorcerer000/SecureFolders/releases" target="_blank" rel="noopener">Need version 1.0? Get it from older releases</a></p>
+  <div class="stage tw-mt-8"><img class="img-fluid shot" src="assets/app-main.jpg" width="1920" height="1080" alt="Secure Folders main window"></div>
 </header>
 
 <main class="container">
   <section id="features" class="tw-py-12">
     <h2 class="tw-mb-6">What it does</h2>
     <div class="row g-4">
-      <div class="col-md-6"><i class="bi bi-shield-lock gold fs-3"></i><h3 class="h5 mt-2">AES-256-GCM encryption</h3><p class="text-secondary">Files are encrypted and protected by your password.</p></div>
-      <div class="col-md-6"><i class="bi bi-hdd gold fs-3"></i><h3 class="h5 mt-2">Virtual drive</h3><p class="text-secondary">Unlocked folders appear as a drive in Windows.</p></div>
-      <div class="col-md-6"><i class="bi bi-cloud-arrow-up gold fs-3"></i><h3 class="h5 mt-2">Optional sync</h3><p class="text-secondary">Use your own Telegram account or a Google Drive folder.</p></div>
-      <div class="col-md-6"><i class="bi bi-people gold fs-3"></i><h3 class="h5 mt-2">Read-only sharing</h3><p class="text-secondary">Share a folder only with people you invite.</p></div>
+      <div class="col-md-6 reveal"><div class="card-x"><i class="bi bi-shield-lock gold fs-3"></i><h3 class="h5 mt-2">AES-256-GCM encryption</h3><p class="text-secondary">Files are encrypted and protected by your password.</p></div></div>
+      <div class="col-md-6 reveal"><div class="card-x"><i class="bi bi-hdd gold fs-3"></i><h3 class="h5 mt-2">Virtual drive</h3><p class="text-secondary">Unlocked folders appear as a drive in Windows.</p></div></div>
+      <div class="col-md-6 reveal"><div class="card-x"><i class="bi bi-cloud-arrow-up gold fs-3"></i><h3 class="h5 mt-2">Optional sync</h3><p class="text-secondary">Use your own Telegram account or a Google Drive folder.</p></div></div>
+      <div class="col-md-6 reveal"><div class="card-x"><i class="bi bi-people gold fs-3"></i><h3 class="h5 mt-2">Read-only sharing</h3><p class="text-secondary">Share a folder only with people you invite.</p></div></div>
+    </div>
+  </section>
+
+  <section id="screenshots" class="tw-py-12">
+    <h2 class="tw-mb-6 text-center">See it in action</h2>
+    <div class="row g-4 align-items-center">
+      <figure class="col-md-4 text-center reveal"><img class="img-fluid shot lift" loading="lazy" src="assets/app-new-folder.jpg" width="343" height="486" alt="New folder window with name, color and password fields"><figcaption class="text-secondary mt-3">Create a password-protected folder</figcaption></figure>
+      <figure class="col-md-8 text-center reveal"><img class="img-fluid shot lift" loading="lazy" src="assets/app-overview.jpg" width="942" height="692" alt="Software overview listing the main features"><figcaption class="text-secondary mt-3">Everything the app does, at a glance</figcaption></figure>
     </div>
   </section>
 
@@ -80,6 +91,6 @@
 
 <footer class="border-top text-center small text-secondary tw-py-4">© <span id="year"></span> PMSV Induwara. Provided as is, without warranty.</footer>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="script.js?v=3"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>
