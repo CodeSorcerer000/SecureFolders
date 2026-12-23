@@ -1,13 +1,13 @@
 /* Secure Folders 3.0: colors taken from the app itself */
 [data-bs-theme="dark"] {
   --bs-body-bg: #131925; --bs-body-color: #e9eef8; --bs-border-color: #2b364c;
-  --bs-body-font-family: Figtree, system-ui, sans-serif;
+  --bs-body-font-family: "Plus Jakarta Sans", system-ui, sans-serif;
   --bs-link-color-rgb: 111,205,240; --bs-link-hover-color-rgb: 160,224,248;
   --gold: #f2b544; --folder: #6fcdf0; --panel: #1b2232;
 }
 html { scroll-behavior: smooth; }
-h1, h2, h3, .navbar-brand { font-family: "Bricolage Grotesque", system-ui, sans-serif; }
-h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 800; line-height: 1.02; letter-spacing: -.025em; }
+h1, h2, h3, .navbar-brand { font-family: "Plus Jakarta Sans", system-ui, sans-serif; }
+h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 800; line-height: 1.02; letter-spacing: -.035em; }
 h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; }
 h3 { font-size: 1.3rem; font-weight: 600; }
 section, header { scroll-margin-top: 70px; }
@@ -21,7 +21,7 @@ section, header { scroll-margin-top: 70px; }
 .vault { padding-top: 28px; position: relative; }
 .vault::before { content: ""; position: absolute; top: 0; left: 0; width: 45%; height: 40px; background: var(--folder); border-radius: 14px 14px 0 0; }
 .vault-body { position: relative; background: var(--panel); border-top: 10px solid var(--folder); border-radius: 0 14px 18px 18px; padding: 1.5rem; box-shadow: 0 30px 60px #0007; }
-.secret { min-height: 6.5rem; font: 1.05rem/1.7 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; color: #8b98b3; }
+.secret { min-height: 6.5rem; font-size: 1.05rem; line-height: 1.7; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; color: #8b98b3; }
 .vault.open .secret { color: var(--bs-body-color); }
 
 .shot { border: 1px solid var(--bs-border-color); border-radius: 14px; box-shadow: 0 30px 70px #0008; }
@@ -33,11 +33,38 @@ section, header { scroll-margin-top: 70px; }
 
 .steps { counter-reset: step; }
 .steps li { counter-increment: step; }
-.steps li::before { content: counter(step); display: block; font: 800 3.5rem/1 "Bricolage Grotesque", sans-serif; color: var(--gold); border-bottom: 2px solid var(--bs-border-color); padding-bottom: .75rem; margin-bottom: 1rem; }
+.steps li::before { content: counter(step); display: block; font: 800 3.5rem/1 "Plus Jakarta Sans", sans-serif; color: var(--gold); border-bottom: 2px solid var(--bs-border-color); padding-bottom: .75rem; margin-bottom: 1rem; }
 
 .accordion { --bs-accordion-bg: var(--panel); --bs-accordion-active-bg: #243049; --bs-accordion-active-color: #fff; }
 
+/* Motion */
+.progress-line { position: fixed; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--folder), var(--gold)); transform: scaleX(0); transform-origin: left; z-index: 2000; }
+.aurora { position: fixed; inset: -20%; z-index: -1; pointer-events: none;
+  background: radial-gradient(40% 35% at 25% 25%, rgba(111,205,240,.16), transparent 70%), radial-gradient(35% 30% at 75% 35%, rgba(242,181,68,.11), transparent 70%);
+  animation: drift 18s ease-in-out infinite alternate; }
+@keyframes drift { to { transform: translate(8%, 6%) scale(1.1); } }
+header .col-lg-7 > * { animation: rise .8s cubic-bezier(.2,.8,.2,1) both; }
+header .col-lg-7 > :nth-child(2) { animation-delay: .12s; }
+header .col-lg-7 > :nth-child(3) { animation-delay: .24s; }
+header .col-lg-7 > :nth-child(n+4) { animation-delay: .36s; }
+header .col-lg-5 { animation: rise 1s .3s cubic-bezier(.2,.8,.2,1) both; }
+.vault { animation: float 6s 1.4s ease-in-out infinite; }
+@keyframes rise { from { opacity: 0; transform: translateY(40px); } }
+@keyframes float { 50% { transform: translateY(-12px); } }
+#lockIcon { display: inline-block; }
+.vault.open #lockIcon { animation: pop .5s ease; }
+@keyframes pop { 40% { transform: scale(1.4) rotate(-12deg); } }
+.btn { transition: transform .2s, box-shadow .2s, background-color .2s; }
+.btn:hover { transform: translateY(-3px); }
+.btn-gold:hover { box-shadow: 0 12px 28px rgba(242,181,68,.35); }
+.reveal { transition: opacity .7s, transform .7s cubic-bezier(.2,.8,.2,1); transition-delay: var(--delay, 0s); }
+.reveal.wait { opacity: 0; transform: translateY(40px) scale(.97); }
+.panel { position: relative; }
+.panel::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(220px circle at var(--x, 50%) var(--y, 50%), rgba(255,255,255,.14), transparent 70%); }
+.panel:hover::after { opacity: 1; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { transition: none !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }

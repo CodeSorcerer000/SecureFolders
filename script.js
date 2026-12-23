@@ -36,3 +36,38 @@ button.addEventListener("click", () => {
 // Close the mobile menu after choosing a section
 document.querySelectorAll("#menu .nav-link").forEach(link => link.addEventListener("click", () =>
   bootstrap.Collapse.getInstance(document.getElementById("menu"))?.hide()));
+
+// Scroll progress line
+const line = document.querySelector(".progress-line");
+const progress = () => {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  line.style.transform = `scaleX(${max > 0 ? Math.min(scrollY / max, 1) : 0})`;
+};
+addEventListener("scroll", progress, { passive: true });
+addEventListener("resize", progress);
+progress();
+
+// Reveal items one after another as they scroll into view
+if ("IntersectionObserver" in window && !still) {
+  const seen = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.remove("wait");
+    seen.unobserve(e.target);
+    // Remove the helper classes afterwards so later effects are not delayed
+    setTimeout(() => e.target.classList.remove("reveal"), 1200);
+  }), { threshold: 0.12 });
+  document.querySelectorAll("header .shot, main h2, .panel, .steps li, .accordion-item, #contact img").forEach(el => {
+    const group = el.closest(".row, .accordion");
+    const index = group ? [...group.children].indexOf(el.closest(".row > *, .accordion > *")) : 0;
+    el.style.setProperty("--delay", `${Math.max(index, 0) * 0.1}s`);
+    el.classList.add("reveal", "wait");
+    seen.observe(el);
+  });
+}
+
+// Light follows the pointer across feature panels
+document.querySelectorAll(".panel").forEach(panel => panel.addEventListener("pointermove", e => {
+  const box = panel.getBoundingClientRect();
+  panel.style.setProperty("--x", `${e.clientX - box.left}px`);
+  panel.style.setProperty("--y", `${e.clientY - box.top}px`);
+}));
