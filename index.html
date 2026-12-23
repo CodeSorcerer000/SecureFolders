@@ -13,7 +13,8 @@
   // prefix and no preflight, so Tailwind doesn't clash with Bootstrap
   tailwind.config = { prefix: "tw-", corePlugins: { preflight: false } };
 </script>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <nav class="navbar navbar-expand-md border-bottom sticky-top">
@@ -32,46 +33,66 @@
   </div>
 </nav>
 
-<header class="container hero tw-py-16 text-center">
-  <p class="mb-3"><span class="badge rounded-pill text-bg-warning fs-6"><i class="bi bi-stars me-1"></i>New: Version 2.0 is now available</span></p>
-  <h1 class="display-4 fw-bold">Lock your private files in encrypted folders</h1>
-  <p class="lead text-secondary mx-auto tw-max-w-2xl">Password-protected folders for Windows, with optional sync through your own Telegram or Google Drive.</p>
-  <a class="btn btn-gold btn-lg tw-mt-3 download" download><i class="bi bi-windows me-2"></i>Download for Windows</a>
-  <p class="small text-secondary tw-mt-3" id="info">Version 2.0 for Windows 10 and 11 (64-bit)</p>
-  <p class="small"><a class="link-secondary" href="https://github.com/CodeSorcerer000/SecureFolders/releases" target="_blank" rel="noopener">Need version 1.0? Get it from older releases</a></p>
-  <div class="stage tw-mt-8"><img class="img-fluid shot" src="assets/app-main.jpg" width="1920" height="1080" alt="Secure Folders main window"></div>
+<header class="container tw-pt-16 tw-pb-10">
+  <div class="row g-5 align-items-center">
+    <div class="col-lg-7">
+      <h1>Lock your private files in encrypted folders</h1>
+      <p class="lead text-secondary tw-max-w-xl tw-mt-4">Secure Folders 3.0 gives you password-protected folders on Windows, with optional sync through your own Telegram or Google Drive.</p>
+      <div class="d-flex flex-wrap gap-3 tw-mt-6">
+        <a class="btn btn-gold btn-lg download" download><i class="bi bi-windows me-2"></i>Download version 3.0</a>
+        <a class="btn btn-outline-light btn-lg" href="#install">How to install</a>
+      </div>
+      <p class="small text-secondary tw-mt-4 mb-1">Version 3.0 for Windows 10 and 11 (64-bit)</p>
+      <p class="small"><a class="link-secondary" href="https://github.com/CodeSorcerer000/SecureFolders/releases" target="_blank" rel="noopener">Looking for an older version?</a></p>
+    </div>
+    <div class="col-lg-5">
+      <div class="vault" id="vault">
+        <div class="vault-body">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="fw-semibold"><i class="bi bi-file-earmark-text me-2"></i>notes.txt</span>
+            <i class="bi bi-lock-fill gold fs-3" id="lockIcon" aria-hidden="true"></i>
+          </div>
+          <p id="secret" class="secret">Passport renewal is due in May. The spare key is with Amma.</p>
+          <button type="button" class="btn btn-gold w-100" id="toggle">Unlock the example</button>
+        </div>
+      </div>
+      <p class="small text-secondary text-center tw-mt-3">A demonstration of locking. No real encryption runs on this page.</p>
+    </div>
+  </div>
+  <img class="img-fluid shot tw-mt-16" src="assets/app-main.jpg" width="1920" height="1080" alt="Secure Folders main window">
 </header>
 
 <main class="container">
-  <section id="features" class="tw-py-12">
-    <h2 class="tw-mb-6">What it does</h2>
-    <div class="row g-4">
-      <div class="col-md-6 reveal"><div class="card-x"><i class="bi bi-shield-lock gold fs-3"></i><h3 class="h5 mt-2">AES-256-GCM encryption</h3><p class="text-secondary">Files are encrypted and protected by your password.</p></div></div>
-      <div class="col-md-6 reveal"><div class="card-x"><i class="bi bi-hdd gold fs-3"></i><h3 class="h5 mt-2">Virtual drive</h3><p class="text-secondary">Unlocked folders appear as a drive in Windows.</p></div></div>
-      <div class="col-md-6 reveal"><div class="card-x"><i class="bi bi-cloud-arrow-up gold fs-3"></i><h3 class="h5 mt-2">Optional sync</h3><p class="text-secondary">Use your own Telegram account or a Google Drive folder.</p></div></div>
-      <div class="col-md-6 reveal"><div class="card-x"><i class="bi bi-people gold fs-3"></i><h3 class="h5 mt-2">Read-only sharing</h3><p class="text-secondary">Share a folder only with people you invite.</p></div></div>
+  <section id="features" class="tw-py-16">
+    <h2 class="tw-mb-8">What it does</h2>
+    <div class="row g-3">
+      <div class="col-lg-7"><div class="panel panel-gold"><i class="bi bi-shield-lock"></i><h3>AES-256-GCM encryption</h3><p>Your files are encrypted and protected by your password.</p></div></div>
+      <div class="col-lg-5"><div class="panel "><i class="bi bi-hdd"></i><h3>Virtual drive</h3><p>Unlocked folders appear as a drive in Windows.</p></div></div>
+      <div class="col-md-4"><div class="panel "><i class="bi bi-cloud-arrow-up"></i><h3>Optional sync</h3><p>Use your own Telegram account or a Google Drive folder.</p></div></div>
+      <div class="col-md-4"><div class="panel "><i class="bi bi-people"></i><h3>Read-only sharing</h3><p>Share a folder only with people you invite.</p></div></div>
+      <div class="col-md-4"><div class="panel "><i class="bi bi-window-dock"></i><h3>Always ready</h3><p>Runs in the system tray and can start with Windows.</p></div></div>
     </div>
   </section>
 
-  <section id="screenshots" class="tw-py-12">
-    <h2 class="tw-mb-6 text-center">See it in action</h2>
+  <section id="screenshots" class="tw-py-16">
+    <h2 class="tw-mb-8">See it in action</h2>
     <div class="row g-4 align-items-center">
-      <figure class="col-md-4 text-center reveal"><img class="img-fluid shot lift" loading="lazy" src="assets/app-new-folder.jpg" width="343" height="486" alt="New folder window with name, color and password fields"><figcaption class="text-secondary mt-3">Create a password-protected folder</figcaption></figure>
-      <figure class="col-md-8 text-center reveal"><img class="img-fluid shot lift" loading="lazy" src="assets/app-overview.jpg" width="942" height="692" alt="Software overview listing the main features"><figcaption class="text-secondary mt-3">Everything the app does, at a glance</figcaption></figure>
+      <figure class="col-md-4 text-center"><img class="img-fluid shot" loading="lazy" src="assets/app-new-folder.jpg" width="343" height="486" alt="New folder window with name, color and password fields"><figcaption class="text-secondary mt-3">Create a password-protected folder</figcaption></figure>
+      <figure class="col-md-8 text-center"><img class="img-fluid shot" loading="lazy" src="assets/app-overview.jpg" width="942" height="692" alt="Software overview listing the main features"><figcaption class="text-secondary mt-3">Everything the app does, at a glance</figcaption></figure>
     </div>
   </section>
 
-  <section id="install" class="tw-py-12">
+  <section id="install" class="tw-py-16">
     <h2 class="tw-mb-6">Install in three steps</h2>
-    <ol class="list-group list-group-numbered">
-      <li class="list-group-item">Download the setup file. Then open the file. If Windows shows “Windows protected your PC”, check that you got the file from this site, then choose <b>More info</b> and <b>Run anyway</b>.</li>
-      <li class="list-group-item">Install <a href="https://winfsp.dev" target="_blank" rel="noopener">WinFsp</a>, which the virtual drive needs.</li>
-      <li class="list-group-item">Open Secure Folders and create your first folder.</li>
+    <ol class="steps row g-4 list-unstyled">
+      <li class="col-md-4"><h3>Run the setup file</h3><p>Download and open it. If Windows shows “Windows protected your PC”, check that you got the file from this site, then choose <b>More info</b> and <b>Run anyway</b>.</p></li>
+      <li class="col-md-4"><h3>Add WinFsp</h3><p>Install <a href="https://winfsp.dev" target="_blank" rel="noopener">WinFsp</a>, which the virtual drive needs.</p></li>
+      <li class="col-md-4"><h3>Create a folder</h3><p>Open Secure Folders and create your first folder.</p></li>
     </ol>
     <div class="alert alert-warning tw-mt-4"><i class="bi bi-exclamation-triangle me-2"></i>A forgotten password cannot be recovered. Keep your own backups.</div>
   </section>
 
-  <section id="faq" class="tw-py-12">
+  <section id="faq" class="tw-py-16">
     <h2 class="tw-mb-6">Common questions</h2>
     <div class="accordion" id="qa">
       <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#q1">Do I need Python?</button></h3><div id="q1" class="accordion-collapse collapse" data-bs-parent="#qa"><div class="accordion-body">No. The setup file includes what the app needs, apart from WinFsp.</div></div></div>
@@ -80,7 +101,7 @@
     </div>
   </section>
 
-  <section id="contact" class="tw-py-12 text-center">
+  <section id="contact" class="tw-py-16 text-center">
     <img src="assets/developer.jpg" alt="PMSV Induwara" class="rounded-circle tw-w-28 tw-h-28 object-fit-cover">
     <h2 class="h4 mt-3">PMSV Induwara</h2>
     <p class="text-secondary mx-auto tw-max-w-xl">Creator of Secure Folders, built to give people a simple way to keep private files private.</p>
@@ -91,6 +112,6 @@
 
 <footer class="border-top text-center small text-secondary tw-py-4">© <span id="year"></span> PMSV Induwara. Provided as is, without warranty.</footer>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="script.js?v=5"></script>
+<script src="script.js?v=6"></script>
 </body>
 </html>

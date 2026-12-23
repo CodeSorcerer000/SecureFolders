@@ -1,34 +1,43 @@
+/* Secure Folders 3.0: colors taken from the app itself */
+[data-bs-theme="dark"] {
+  --bs-body-bg: #131925; --bs-body-color: #e9eef8; --bs-border-color: #2b364c;
+  --bs-body-font-family: Figtree, system-ui, sans-serif;
+  --bs-link-color-rgb: 111,205,240; --bs-link-hover-color-rgb: 160,224,248;
+  --gold: #f2b544; --folder: #6fcdf0; --panel: #1b2232;
+}
 html { scroll-behavior: smooth; }
-[data-bs-theme="dark"] { --bs-body-bg: #141926; --bs-body-color: #e8ecf6; --bs-border-color: #2c3650; }
-.navbar { background: #1a2131; }
-section { scroll-margin-top: 60px; }
-.gold { color: #f2b544; }
-.btn-gold { --bs-btn-bg: #f2b544; --bs-btn-color: #1a1405; --bs-btn-hover-bg: #ffc75e;
-  --bs-btn-hover-color: #1a1405; --bs-btn-active-bg: #e0a434; --bs-btn-active-color: #1a1405; font-weight: 600; }
-.shot { border: 1px solid #2c3650; border-radius: 14px; box-shadow: 0 24px 60px #0008; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+h1, h2, h3, .navbar-brand { font-family: "Bricolage Grotesque", system-ui, sans-serif; }
+h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 800; line-height: 1.02; letter-spacing: -.025em; }
+h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; }
+h3 { font-size: 1.3rem; font-weight: 600; }
+section, header { scroll-margin-top: 70px; }
+.navbar { background: rgba(19,25,37,.88); backdrop-filter: blur(10px); }
+.gold { color: var(--gold); }
+.btn { font-weight: 600; }
+.btn-gold { --bs-btn-bg: var(--gold); --bs-btn-color: #1a1405; --bs-btn-hover-bg: #ffc75e; --bs-btn-hover-color: #1a1405;
+  --bs-btn-active-bg: #e0a434; --bs-btn-active-color: #1a1405; --bs-btn-focus-shadow-rgb: 242,181,68; }
 
-/* 2.0 look and animations */
-html { scroll-behavior: smooth; }
-body { background: radial-gradient(900px 600px at 50% 0, rgba(79,140,255,.18), transparent 70%), #111622; }
-.navbar { background: rgba(17,22,34,.85); backdrop-filter: blur(10px); }
-.hero > * { animation: rise .8s ease both; }
-.hero > :nth-child(2) { animation-delay: .1s; }
-.hero > :nth-child(3) { animation-delay: .2s; }
-.hero > :nth-child(n+4) { animation-delay: .3s; }
-.hero > .stage { animation: rise 1.2s .45s cubic-bezier(.2,.8,.2,1) both; }
-.shot { border: 1px solid #2c3650; border-radius: 14px; box-shadow: 0 25px 60px rgba(0,0,0,.55); }
-.stage .shot { animation: float 6s 1.7s ease-in-out infinite; box-shadow: 0 30px 80px rgba(79,140,255,.25); }
-.btn-gold { transition: transform .2s, box-shadow .2s; }
-.btn-gold:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(242,180,67,.4); }
-.card-x { height: 100%; padding: 1.25rem; background: #1b2232; border: 1px solid #2c3650; border-radius: 14px; }
-.card-x, .lift { transition: transform .3s, border-color .3s; }
-.card-x:hover, .lift:hover { transform: translateY(-6px); border-color: #f2b443; }
-.reveal.wait { opacity: 0; transform: translateY(35px); }
-.reveal { transition: opacity .7s, transform .7s; }
-@keyframes rise { from { opacity: 0; transform: translateY(50px); } }
-@keyframes float { 50% { transform: translateY(-10px); } }
+/* The hero folder */
+.vault { padding-top: 28px; position: relative; }
+.vault::before { content: ""; position: absolute; top: 0; left: 0; width: 45%; height: 40px; background: var(--folder); border-radius: 14px 14px 0 0; }
+.vault-body { position: relative; background: var(--panel); border-top: 10px solid var(--folder); border-radius: 0 14px 18px 18px; padding: 1.5rem; box-shadow: 0 30px 60px #0007; }
+.secret { min-height: 6.5rem; font: 1.05rem/1.7 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; color: #8b98b3; }
+.vault.open .secret { color: var(--bs-body-color); }
+
+.shot { border: 1px solid var(--bs-border-color); border-radius: 14px; box-shadow: 0 30px 70px #0008; }
+.panel { height: 100%; padding: 1.75rem; background: var(--panel); border-radius: 18px; }
+.panel i { display: block; font-size: 2rem; color: var(--folder); margin-bottom: 1rem; }
+.panel p { margin: 0; color: var(--bs-secondary-color); }
+.panel-gold { background: var(--gold); color: #1a1405; }
+.panel-gold i, .panel-gold p { color: #1a1405; }
+
+.steps { counter-reset: step; }
+.steps li { counter-increment: step; }
+.steps li::before { content: counter(step); display: block; font: 800 3.5rem/1 "Bricolage Grotesque", sans-serif; color: var(--gold); border-bottom: 2px solid var(--bs-border-color); padding-bottom: .75rem; margin-bottom: 1rem; }
+
+.accordion { --bs-accordion-bg: var(--panel); --bs-accordion-active-bg: #243049; --bs-accordion-active-color: #fff; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  *, *::before, *::after { transition: none !important; }
 }
